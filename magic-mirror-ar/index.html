@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Magic Mirror AR - Universal Size</title>
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.2/dist/mindar-face-aframe.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose"></script>
+    <link rel="stylesheet" href="./css/main.css">
+</head>
+<body onload="autoInitSystem()">
+    <div id="ui-overlay">
+        <div class="status">STATUS: <span id="status">INITIALIZING...</span></div>
+        <div class="stats">SIZE: <span id="size-tag">--</span> | WIDTH: <span id="sh-width">0</span>px</div>
+        <div class="btn-group">
+            <button onclick="initMannequinCam()">1. SYNC MANNEQUIN</button>
+            <button onclick="captureShirt()">2. GRAB TEXTURE</button>
+            <button onclick="startAR()">3. GO LIVE</button>
+        </div>
+    </div>
+    <video id="mannequin-v" autoplay playsinline muted></video>
+    <canvas id="texture-canvas" width="1024" height="1024" style="display:none;"></canvas>
+
+    <a-scene mindar-face="autoStart: false" embedded vr-mode-ui="enabled: false">
+        <a-assets><a-asset-item id="shirt-obj" src="./assets/models/shirt_base.glb"></a-asset-item></a-assets>
+        <a-camera active="true" position="0 0 0" look-controls="enabled: false"></a-camera>
+        <a-entity mindar-face-target="anchorIndex: 152">
+            <a-entity id="dynamic-shirt" gltf-model="#shirt-obj" position="0 -0.5 0.2" scale="0.7 0.7 0.7"></a-entity>
+        </a-entity>
+    </a-scene>
+
+    <script src="./js/camera_manager.js"></script>
+    <script src="./js/texture_engine.js"></script>
+    <script src="./js/pose_detector.js"></script>
+    <script src="./js/measurement_engine.js"></script>
+    <script src="./js/fitting_engine.js"></script>
+    <script src="./js/ar_logic.js"></script>
+</body>
+</html>
